@@ -5,11 +5,16 @@ Static site: no build step, no dependencies.
 ## Files
 - `index.html` : whole site (HTML, CSS, JS). Edit text, prices and the `CONFIG` block at the bottom.
 - `privacy.html` : template, fill the [brackets] and have it reviewed.
-- `images/` : add photos (see `images/README.txt`).
+- `images/` : responsive WebP photography (see `images/CREDITS.md`).
 - `netlify.toml`, `package.json`, `robots.txt`.
 
 ## Edit first
-In `index.html`, find `const CONFIG` and set: WhatsApp number (e.g. 919876543210), email, Instagram URL, optional `formEndpoint` (Formspree URL). Then search for `[` to find remaining placeholders (FAQ launch time, case studies).
+In `index.html`, find `const CONFIG` and set: WhatsApp number (e.g. 919876543210), email, Instagram URL, optional `formEndpoint` (Formspree URL). Review the FAQ launch-time placeholder before publishing.
+
+## Add a case study
+In `index.html`, under `id="results"`, duplicate the `.case` article for each published campaign. Fill in the campaign facts, reporting period, verified metrics and observations, and update the introductory status. Replace each `.shot-body` with an `<img>` and keep its `<figcaption>`. Add descriptive alt text, intrinsic dimensions and `loading="lazy"`. Remove client or lead information that is not approved for publication. Screenshots use `object-fit: contain` so that reports and creatives are not cropped.
+
+Image filenames are cached immutably. Use new filenames and update the matching `src` and `srcset` when replacing photography or published screenshots.
 
 ## Run locally
 Open `index.html` in a browser, or run `npm start` and visit http://localhost:3000.
